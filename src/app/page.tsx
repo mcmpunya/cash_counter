@@ -16,6 +16,7 @@ import {
   RotateCcw,
   Check,
 } from "lucide-react";
+import { ThemeToggle } from "@/components/theme-toggle";
 
 type Row = {
   id: string;
@@ -182,6 +183,7 @@ export default function Home() {
             <p className="text-xs text-muted-foreground">POS opening float counter</p>
           </div>
           <Badge variant="secondary" className="ml-auto">PWA</Badge>
+          <ThemeToggle />
         </div>
       </header>
 
