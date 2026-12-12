@@ -20,7 +20,7 @@ import { ThemeToggle } from "@/components/theme-toggle";
 
 type Row = {
   id: string;
-  label: string; // e.g. "MYR10", "50 cent"
+  label: string; // e.g. "MR10", "50 cent"
   value: string; // unit value in main currency, e.g. "10", "0.5"
   qty: string;
 };
@@ -75,7 +75,7 @@ function fmt(n: number, symbol: string) {
 }
 
 export default function Home() {
-  const [symbol, setSymbol] = useState("MYR");
+  const [symbol, setSymbol] = useState("RM");
   const [rows, setRows] = useState<Row[]>(DEFAULT_ROWS);
   const [loaded, setLoaded] = useState(false);
   const [copiedTotal, setCopiedTotal] = useState(false);
@@ -198,7 +198,7 @@ export default function Home() {
               id="currency-symbol"
               value={symbol}
               onChange={(e) => setSymbol(e.target.value)}
-              placeholder="MYR"
+              placeholder="RM"
               inputMode="text"
               className="h-11 font-semibold"
             />
@@ -234,7 +234,8 @@ export default function Home() {
               <div key={row.id} className="flex items-center gap-2">
                 <Input
                   aria-label="Denomination name"
-                  placeholder="e.g. MYR10"
+                  placeholder="e.g. RM10"
+                  readOnly
                   value={row.label}
                   onChange={(e) => updateRow(row.id, { label: e.target.value })}
                   className="h-12 flex-1"
@@ -316,8 +317,9 @@ export default function Home() {
           </div>
           <Separator className="mb-3" />
           <div className="grid grid-cols-2 gap-2">
+          {/* onClick={() => copyText(fmt(computed.total, symbol), "total")} */}
             <Button
-              onClick={() => copyText(fmt(computed.total, symbol), "total")}
+              onClick={() => copyText(computed.total, "total")}
               className="h-12 text-sm font-semibold"
               size="lg"
             >
